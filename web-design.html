@@ -78,12 +78,12 @@
     display:flex; align-items:center; justify-content:space-between;
     height:76px;
   }
-  nav .logo img{ height:24px; }
-  nav .links{ display:flex; align-items:center; gap:36px; }
   nav .burger{
-    display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:6px;
+    display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:6px; z-index:80;
   }
   nav .burger span{ width:24px; height:2px; background:var(--navy); display:block; transition:transform .25s ease, opacity .25s ease; }
+  nav .logo img{ height:24px; }
+  nav .links{ display:flex; align-items:center; gap:36px; }
   nav .links a.nav-link{
     font-size:14px; font-weight:500; color:var(--navy);
     position:relative; transition:color .2s ease;
@@ -114,27 +114,12 @@
   }
   .dropdown-menu a:hover{ background:var(--paper); color:var(--red); }
 
-  /* Only reveal on hover for devices that actually support hover with a precise pointer (mouse/trackpad).
-     Touch devices (iPad, phone) get the always-visible inline version below instead — no dead double-tap. */
+  /* Only reveal on hover for devices that actually support hover with a precise pointer (mouse/trackpad) */
   @media (hover: hover) and (pointer: fine){
     .nav-dropdown:hover .caret{ transform:rotate(180deg); }
     .nav-dropdown:hover .dropdown-menu{
       opacity:1; visibility:visible; transform:translateY(0);
     }
-  }
-
-  /* Touch devices of ANY screen size (iPad portrait AND landscape, phones) — no hover exists, so show inline always */
-  @media (hover: none){
-    .nav-dropdown{ width:100%; }
-    .dropdown-trigger .caret{ display:none; }
-    .dropdown-menu{
-      position:static; opacity:1; visibility:visible; transform:none;
-      display:flex; flex-wrap:wrap; gap:6px 14px;
-      border:0; box-shadow:none; padding:2px 0 0 14px; margin-top:0;
-      background:transparent; min-width:0;
-    }
-    .dropdown-menu a{ display:inline-block; padding:6px 0; font-size:12.5px; color:var(--steel); }
-    .dropdown-menu a:hover{ background:transparent; color:var(--red); }
   }
 
   nav .cta{
@@ -420,17 +405,47 @@
     .spec-tag{ left:0; max-width:200px; box-shadow:5px 5px 0 rgba(245,180,0,0.9); }
   }
 
-  /* Nav stacks/wraps for narrow screens OR any touch-primary device (e.g. iPad landscape,
-     which is wider than 860px but still touch — needs the tap-friendly nav, not the hover one) */
+  /* Hamburger menu for narrow screens OR any touch-primary device (e.g. iPad landscape,
+     which is wider than 860px but still touch — needs a tap menu, not a hover dropdown) */
   @media (max-width: 860px), (hover: none) and (pointer: coarse){
-    nav .wrap{ flex-wrap:wrap; row-gap:10px; padding:12px 0; }
+    nav .burger{ display:flex; }
     nav .links{
-      width:100%;
-      flex-direction:row; flex-wrap:wrap; gap:10px 18px;
-      align-items:center;
+      position:fixed; top:76px; left:0; right:0;
+      max-height:calc(100vh - 76px); overflow-y:auto;
+      background:var(--paper);
+      flex-direction:column; align-items:flex-start; gap:0;
+      padding:8px 24px 30px;
+      transform:translateY(-12px);
+      opacity:0; visibility:hidden; pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease, visibility .2s;
+      z-index:70;
+      border-top:1px solid rgba(11,30,51,0.1);
+      box-shadow:0 16px 24px rgba(11,30,51,0.12);
     }
-    nav .links a.nav-link{ font-size:13.5px; }
-    nav .cta{ margin-left:auto; }
+    nav.nav-open .links{
+      opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0);
+    }
+    nav .links a.nav-link{
+      width:100%; padding:16px 0; border-bottom:1px solid rgba(11,30,51,0.08); font-size:16px;
+    }
+    nav .links a.nav-link::after{ display:none; }
+    nav .cta{ margin-top:20px; width:100%; text-align:center; }
+    nav.nav-open .burger span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    nav.nav-open .burger span:nth-child(2){ opacity:0; }
+    nav.nav-open .burger span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+    /* Services: flatten into the mobile panel as a labeled group instead of a hover dropdown */
+    .nav-dropdown{ width:100%; border-bottom:1px solid rgba(11,30,51,0.08); }
+    .dropdown-trigger{ border-bottom:0 !important; padding-bottom:8px !important; }
+    .dropdown-trigger .caret{ display:none; }
+    .dropdown-menu{
+      position:static; opacity:1; visibility:visible; transform:none;
+      display:flex; flex-direction:column; gap:2px;
+      border:0; box-shadow:none; padding:0 0 14px 14px; margin-top:0;
+      background:transparent; min-width:0;
+    }
+    .dropdown-menu a{ display:block; padding:9px 0; font-size:14px; color:var(--steel); }
+    .dropdown-menu a:hover{ background:transparent; color:var(--red); }
   }
 
   @media (max-width: 640px){
@@ -492,7 +507,6 @@
     <div class="links" id="mobileMenu">
       <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link" href="about-us.html">About</a>
-      <a class="nav-link" href="content-creation.html">Work</a>
       <div class="nav-dropdown">
         <a class="nav-link dropdown-trigger" href="web-design.html">Services <span class="caret">▾</span></a>
         <div class="dropdown-menu">
@@ -504,6 +518,9 @@
       </div>
       <a class="cta" href="contact-us.html">Let's Talk</a>
     </div>
+    <button class="burger" id="navBurger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -724,6 +741,16 @@
       });
     }, { rootMargin: '300px 0px' });
     lazyFrames.forEach(el => frameIO.observe(el));
+  }
+
+  // Mobile hamburger menu toggle
+  const nav = document.getElementById('siteNav');
+  const burger = document.getElementById('navBurger');
+  if (nav && burger) {
+    burger.addEventListener('click', () => nav.classList.toggle('nav-open'));
+    nav.querySelectorAll('#mobileMenu a').forEach(a => {
+      a.addEventListener('click', () => nav.classList.remove('nav-open'));
+    });
   }
 </script>
 </body>
