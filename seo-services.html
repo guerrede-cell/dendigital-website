@@ -94,6 +94,49 @@
     background:var(--red); transition:width .2s ease;
   }
   nav .links a.nav-link:hover::after{ width:100%; }
+
+  /* Services dropdown */
+  .nav-dropdown{ position:relative; }
+  .nav-dropdown .caret{ font-size:10px; margin-left:3px; display:inline-block; transition:transform .2s ease; }
+  .dropdown-menu{
+    position:absolute; top:100%; left:0; margin-top:14px;
+    background:#fff; border:1px solid rgba(11,30,51,0.12);
+    min-width:220px; padding:8px;
+    box-shadow:0 12px 0 rgba(11,30,51,0.06);
+    opacity:0; visibility:hidden; transform:translateY(-8px);
+    transition:opacity .2s ease, transform .2s ease, visibility .2s;
+    z-index:70;
+  }
+  .dropdown-menu a{
+    display:block; padding:11px 12px;
+    font-size:13.5px; font-weight:500; color:var(--navy);
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .dropdown-menu a:hover{ background:var(--paper); color:var(--red); }
+
+  /* Only reveal on hover for devices that actually support hover with a precise pointer (mouse/trackpad).
+     Touch devices (iPad, phone) get the always-visible inline version below instead — no dead double-tap. */
+  @media (hover: hover) and (pointer: fine){
+    .nav-dropdown:hover .caret{ transform:rotate(180deg); }
+    .nav-dropdown:hover .dropdown-menu{
+      opacity:1; visibility:visible; transform:translateY(0);
+    }
+  }
+
+  /* Touch devices of ANY screen size (iPad portrait AND landscape, phones) — no hover exists, so show inline always */
+  @media (hover: none){
+    .nav-dropdown{ width:100%; }
+    .dropdown-trigger .caret{ display:none; }
+    .dropdown-menu{
+      position:static; opacity:1; visibility:visible; transform:none;
+      display:flex; flex-wrap:wrap; gap:6px 14px;
+      border:0; box-shadow:none; padding:2px 0 0 14px; margin-top:0;
+      background:transparent; min-width:0;
+    }
+    .dropdown-menu a{ display:inline-block; padding:6px 0; font-size:12.5px; color:var(--steel); }
+    .dropdown-menu a:hover{ background:transparent; color:var(--red); }
+  }
+
   nav .cta{
     background:var(--navy); color:var(--paper);
     font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600;
@@ -375,8 +418,11 @@
     .hero h1{ font-size:36px; }
     footer .wrap{ flex-direction:column; }
     .spec-tag{ left:0; max-width:200px; box-shadow:5px 5px 0 rgba(245,180,0,0.9); }
+  }
 
-    /* mobile nav — always visible, no toggle/hide mechanism (kept simple for max compatibility) */
+  /* Nav stacks/wraps for narrow screens OR any touch-primary device (e.g. iPad landscape,
+     which is wider than 860px but still touch — needs the tap-friendly nav, not the hover one) */
+  @media (max-width: 860px), (hover: none) and (pointer: coarse){
     nav .wrap{ flex-wrap:wrap; row-gap:10px; padding:12px 0; }
     nav .links{
       width:100%;
@@ -447,7 +493,15 @@
       <a class="nav-link" href="index.html">Home</a>
       <a class="nav-link" href="about-us.html">About</a>
       <a class="nav-link" href="content-creation.html">Work</a>
-      <a class="nav-link" href="web-design.html">Services</a>
+      <div class="nav-dropdown">
+        <a class="nav-link dropdown-trigger" href="web-design.html">Services <span class="caret">▾</span></a>
+        <div class="dropdown-menu">
+          <a href="web-design.html">Web Design</a>
+          <a href="seo-services.html" style="color:var(--red); font-weight:600;">SEO Services</a>
+          <a href="social-media.html">Social Media Management</a>
+          <a href="content-creation.html">Content Creation</a>
+        </div>
+      </div>
       <a class="cta" href="contact-us.html">Let's Talk</a>
     </div>
   </div>
@@ -638,7 +692,7 @@
       </div>
       <div class="col">
         <div class="mono">Contact</div>
-        <a href="#">hello@dendigital.co</a><a href="#">(908) 507-2990</a><a href="#">New Jersey</a>
+        <a href="mailto:hello@dendigital.co">hello@dendigital.co</a><a href="tel:+19085072990">(908) 507-2990</a><span style="color:#D6DDE3; font-size:13.5px;">New Jersey</span>
       </div>
     </div>
   </div>
