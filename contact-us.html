@@ -576,7 +576,16 @@
     font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px;
     text-transform:uppercase; letter-spacing:0.05em;
     padding:15px 30px; border:0; cursor:pointer; margin-top:6px;
+    transition:background-color .2s ease, opacity .2s ease;
   }
+  .form-submit:hover{ background:var(--red); }
+  .form-submit:disabled{ opacity:0.6; cursor:not-allowed; }
+  .form-status{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    margin-top:14px; min-height:1.4em;
+  }
+  .form-status.success{ color:#1a7a4c; }
+  .form-status.error{ color:var(--red); }
 
   .faq-section{ background:#EFEBE1; padding:90px 0; }
   .faq-list{ max-width:760px; margin:44px auto 0; }
@@ -633,43 +642,47 @@
     <div class="form-card reveal">
       <span class="tag">PROJECT INQUIRY</span>
       <h3>Tell me about your project</h3>
-      <div class="field-row">
-        <div class="field">
-          <label>Name</label>
-          <input type="text" placeholder="Your name">
+      <form id="contactForm" action="https://formspree.io/f/moeqeeql" method="POST">
+        <div class="field-row">
+          <div class="field">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label>Business Name</label>
+            <input type="text" name="business" placeholder="Your business">
+          </div>
         </div>
-        <div class="field">
-          <label>Business Name</label>
-          <input type="text" placeholder="Your business">
+        <div class="field-row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="you@business.com" required>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" name="phone" placeholder="(908) 000-0000">
+          </div>
         </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" placeholder="you@business.com">
+        <div class="field-row" style="grid-template-columns:1fr; margin-bottom:18px;">
+          <div class="field">
+            <label>What do you need help with?</label>
+            <select name="service">
+              <option>Web Design</option>
+              <option>SEO Services</option>
+              <option>Social Media Management</option>
+              <option>Content Creation</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
         </div>
-        <div class="field">
-          <label>Phone</label>
-          <input type="tel" placeholder="(908) 000-0000">
+        <div class="field" style="margin-bottom:24px;">
+          <label>Tell me about your project</label>
+          <textarea name="message" placeholder="What are you looking to build or grow?" required></textarea>
         </div>
-      </div>
-      <div class="field-row" style="grid-template-columns:1fr; margin-bottom:18px;">
-        <div class="field">
-          <label>What do you need help with?</label>
-          <select>
-            <option>Web Design</option>
-            <option>SEO Services</option>
-            <option>Social Media Management</option>
-            <option>Content Creation</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-      </div>
-      <div class="field" style="margin-bottom:24px;">
-        <label>Tell me about your project</label>
-        <textarea placeholder="What are you looking to build or grow?"></textarea>
-      </div>
-      <button class="form-submit" type="button">Send Inquiry</button>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <button class="form-submit" type="submit" id="formSubmitBtn">Send Inquiry</button>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -703,6 +716,46 @@
   </div>
 </section>
 
+<script>
+  (function(){
+    const form = document.getElementById('contactForm');
+    const btn = document.getElementById('formSubmitBtn');
+    const status = document.getElementById('formStatus');
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.textContent = '';
+      status.className = 'form-status';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          status.textContent = "Thanks — your message is in. I'll get back to you shortly.";
+          status.className = 'form-status success';
+          form.reset();
+        } else {
+          const data = await res.json().catch(() => null);
+          const msg = (data && data.errors && data.errors.map(x => x.message).join(', ')) || 'Something went wrong. Please try emailing hello@dendigital.co directly.';
+          status.textContent = msg;
+          status.className = 'form-status error';
+        }
+      } catch (err) {
+        status.textContent = 'Network error — please try again or email hello@dendigital.co directly.';
+        status.className = 'form-status error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Inquiry';
+      }
+    });
+  })();
+</script>
 
 <footer>
   <div class="wrap">
