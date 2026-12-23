@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/search-engine-optimization",
+      "destination": "/seo-services",
+      "permanent": true
+    },
+    {
+      "source": "/social-media-management",
+      "destination": "/social-media",
+      "permanent": true
+    }
+  ]
 }
