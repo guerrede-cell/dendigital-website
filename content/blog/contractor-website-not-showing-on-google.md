@@ -21,7 +21,7 @@ A new site can take a while to be picked up. Sending Google your sitemap through
 
 1. **The site is blocked.** A “noindex” setting left over from when the site was being built tells Google to stay away.
 2. **One page tries to cover everything.** Roofing, gutters, and siding on a single page is hard to match to someone searching for just gutters.
-3. **Your towns aren’t on the site.** If you never say where you work, Google has to guess.
+3. **Your towns aren’t on the site.** If you work in Edison, Metuchen, and Woodbridge but your site only says “New Jersey,” Google has to guess.
 4. **The Google Business Profile is empty or unverified.** The map results come from that profile, not from your website alone.
 5. **There are few reviews, or none lately.** Reviews count toward how well known Google thinks you are.
 6. **The text could be about anyone.** “Quality work at affordable prices” is on thousands of sites and says nothing about your jobs.
@@ -36,7 +36,7 @@ You can’t change how far you are from the person searching. You can fill out e
 ## What to fix first
 
 - **This week:** set up Search Console, check that your main pages are indexed, and finish your Google Business Profile.
-- **This month:** give each main service its own page, with photos from your own jobs and the towns you serve.
+- **This month:** give each main service its own page, with photos from your own jobs and the towns where you did them, such as a siding job in Hillsborough or a deck in Bridgewater.
 - **After that:** ask every happy customer for a review, and answer the questions you hear on the phone in short articles.
 
 ## Impressions are not customers
@@ -57,4 +57,4 @@ Not in the regular results. Google says there’s no way to request or pay for a
 
 No. Pages that are copies with the town name swapped don’t help anyone. Make a town page only when you have real jobs, photos, or details to put on it.
 
-If you’d rather have someone else look into it, that’s what our [SEO services](/seo-services) are for.
+If you’d rather have someone else look into it, that’s what our [SEO services](/seo-services) are for. We’re in North Plainfield and work with contractors across Middlesex, Somerset, and Union counties.

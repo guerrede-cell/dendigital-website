@@ -32,7 +32,7 @@ Online stores, booking, payment forms, customer logins, and calculators all need
 
 ### SEO and schema
 
-Basic setup means clear titles, fast pages, and a site Google can read. Deeper SEO work includes keyword research, more written content, local pages, and schema, which is code that spells out your business facts for search engines and AI tools.
+Basic setup means clear titles, fast pages, and a site Google can read. Deeper SEO work includes keyword research, more written content, and schema, which is code that spells out your business facts for search engines and AI tools. How many towns you want to reach matters too. A shop that serves only Plainfield needs less than a contractor who wants work in Edison, Bridgewater, and Somerset.
 
 ### Photos and writing
 
@@ -79,4 +79,4 @@ It can be a fine start if you have the time to build and maintain it. The cost i
 
 Not by itself. Google doesn’t know what you paid. Clear pages, useful content, and a good Google Business Profile matter more than the price.
 
-Want a real number for your business? See [what’s included in our web design](/web-design), check [how long a website takes](/blog/how-long-to-build-small-business-website), or [send us the details](/contact-us).
+We’re based in North Plainfield and build websites for small businesses in Middlesex, Somerset, and Union counties, and the rest of New Jersey. Want a real number for yours? See [what’s included in our web design](/web-design), check [how long a website takes](/blog/how-long-to-build-small-business-website), or [send us the details](/contact-us).
