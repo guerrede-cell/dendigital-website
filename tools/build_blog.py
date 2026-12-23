@@ -2,7 +2,7 @@
 """Turns content/blog/*.md into blog pages, the blog index, sitemap.xml, feed.xml and 404.html.
 Run from the repo root:  python3 tools/build_blog.py
 Header, footer and base styles are copied from about-us.html, so the blog always matches the site."""
-import re,json,html,glob,os,datetime
+import re,json,html,glob,os,datetime,unicodedata
 from email.utils import format_datetime
 B='https://www.dendigital.co/'
 esc=html.escape
@@ -10,6 +10,14 @@ tpl=open('about-us.html').read().replace('"images/','"/images/')
 nav=tpl[tpl.index('<nav id="siteNav">'):tpl.index('</nav>')+6]
 nav=nav.replace('href="/about-us" style="color:var(--red);"','href="/about-us"').replace('<a class="nav-link" href="/blog">','<a class="nav-link" href="/blog" style="color:var(--red);">')
 foot=tpl[tpl.index('<footer>'):]
+# ---- Spanish header, footer and labels
+def tr(t,pairs):
+    for a,b in pairs:t=t.replace(a,b)
+    return t
+ES=[('>Home<','>Inicio<'),('>About<','>Nosotros<'),('>About Us<','>Nosotros<'),('>Services <span','>Servicios <span'),('>Web Design<','>Páginas web<'),('>SEO Services<','>SEO<'),('>Social Media Management<','>Redes sociales<'),('>Social Media<','>Redes sociales<'),('>Content Creation<','>Fotos y video<'),(">Let's Talk<",'>Hablemos<'),('>Contact Us<','>Contacto<'),('href="/contact-us"','href="/es#contacto"'),('>Quick Links<','>Enlaces<'),('>Services<','>Servicios<'),('>Contact<','>Contacto<'),('Digital marketing for small businesses across New Jersey.','Marketing digital para negocios pequeños en New Jersey.'),('href="/es" lang="es">Español<','href="/" lang="en">English<')]
+nav_es=tr(nav.replace(' style="color:var(--red);">Blog','>Blog'),ES);foot_es=tr(foot,ES)
+L={'en':dict(home='Home',short='Short answer',toc='On this page',more='Keep reading',by='By',upd='updated',cta='Let\'s Connect',ctah='Want a site that brings in local work?',ctal='/contact-us',bio='Founder of DenDigital in North Plainfield, New Jersey. He builds websites and runs SEO for contractors and other small businesses.'),
+   'es':dict(home='Inicio',short='Respuesta corta',toc='En esta página',more='Sigue leyendo',by='Por',upd='actualizado el',cta='Hablemos',ctah='¿Quieres una página que te traiga clientes?',ctal='/es#contacto',bio='Fundador de DenDigital en North Plainfield, New Jersey. Hace páginas web y SEO para contratistas y otros negocios pequeños.')}
 base=re.findall(r'<style>.*?</style>',tpl[:tpl.index('</head>')],re.S)
 fonts=re.search(r'<link href="https://fonts.googleapis[^>]*>',tpl)[0]
 graph=json.loads(re.search(r'ld\+json">(.*?)</script>',tpl,re.S)[1])['@graph'][:3]
@@ -35,13 +43,13 @@ def inline(t):
     t=esc(t,quote=False);t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
     return re.sub(r'\[(.+?)\]\((.+?)\)',lambda m:f'<a href="{m[2]}"'+(' target="_blank" rel="noopener"' if m[2].startswith('http') else '')+f'>{m[1]}</a>',t)
 plain=lambda t:re.sub(r'\*\*|\[(.+?)\]\(.+?\)',lambda m:m[1] or '',t)
-slug=lambda t:re.sub(r'[^a-z0-9]+','-',t.lower()).strip('-')
+slug=lambda t:re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',t).encode('ascii','ignore').decode().lower()).strip('-')
 def render(md):
     out,toc,faq,q=[],[],[],None;infaq=False
     for b in re.split(r'\n\s*\n',md.strip()):
         b=b.strip()
         if b.startswith('## '):
-            h=b[3:];infaq=h.lower().startswith('common questions');toc.append((slug(h),h));out.append(f'<h2 id="{slug(h)}">{inline(h)}</h2>')
+            h=b[3:];infaq=h.lower().startswith(('common questions','preguntas comunes'));toc.append((slug(h),h));out.append(f'<h2 id="{slug(h)}">{inline(h)}</h2>')
         elif b.startswith('### ') and infaq: q=b[4:]
         elif b.startswith('### '): out.append(f'<h3>{inline(b[4:])}</h3>')
         elif q: faq.append((q,plain(b)));out.append(f'<details class="faq-item"><summary>{inline(q)}</summary><p>{inline(b)}</p></details>');q=None
@@ -49,10 +57,10 @@ def render(md):
             tag='ul' if b[0]=='-' else 'ol';out.append(f'<{tag}>'+''.join(f'<li>{inline(re.sub(r"^(- |[0-9]+[.] )","",l))}</li>' for l in b.split('\n'))+f'</{tag}>')
         else: out.append(f'<p>{inline(" ".join(b.split(chr(10))))}</p>')
     return '\n'.join(out),toc,faq
-def page(path,title,desc,body,extra,img='/images/hero-dennis.jpg',typ='website',noindex=False):
+def page(path,title,desc,body,extra,img='/images/hero-dennis.jpg',typ='website',noindex=False,lang='en',alt='',cta=True):
     url=B+path;g=json.dumps({"@context":"https://schema.org","@graph":graph+extra},ensure_ascii=False).replace('</','<\\/')
     out=f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,6 +71,7 @@ def page(path,title,desc,body,extra,img='/images/hero-dennis.jpg',typ='website',
 <meta name="description" content="{esc(desc)}">
 {'' if noindex else f'<link rel="canonical" href="{url}">'}
 <meta property="og:type" content="{typ}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{B}{img.lstrip('/')}"><meta name="twitter:card" content="summary_large_image">
+{alt}
 <link rel="alternate" type="application/rss+xml" title="DenDigital blog" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 {fonts}
@@ -72,12 +81,12 @@ def page(path,title,desc,body,extra,img='/images/hero-dennis.jpg',typ='website',
 <script src="/analytics.js" defer></script>
 </head>
 <body>
-{nav}
+{nav_es if lang=='es' else nav}
 <main>
 {body}
 </main>
-<section class="final-cta"><div class="wrap"><h2>Want a site that brings in local work?</h2><a class="btn-primary" href="/contact-us">Let's Connect</a></div></section>
-{foot}'''
+{f'<section class="final-cta"><div class="wrap"><h2>{L[lang]["ctah"]}</h2><a class="btn-primary" href="{L[lang]["ctal"]}">{L[lang]["cta"]}</a></div></section>' if cta else ''}
+{foot_es if lang=='es' else foot}'''
     os.makedirs(os.path.dirname(path) or '.',exist_ok=True);open(path+'.html','w').write(out)
 posts=[]
 for f in sorted(glob.glob('content/blog/[!_]*.md')):
@@ -85,31 +94,40 @@ for f in sorted(glob.glob('content/blog/[!_]*.md')):
     m=dict(l.split(': ',1) for l in fm.split('\n') if ': ' in l)
     for k in('title','description','date','keyword','answer','image','alt'):assert m.get(k),f'{f}: missing {k}'
     assert len(m['description'])<=165,f'{f}: description is {len(m["description"])} characters, keep it to 165'
-    m['slug']=os.path.basename(f)[:-3];m['html'],m['toc'],m['faq']=render(md);m['updated']=m.get('updated',m['date']);m['words']=len(md.split());posts.append(m)
+    m['slug']=os.path.basename(f)[:-3];m['html'],m['toc'],m['faq']=render(md);m['updated']=m.get('updated',m['date']);m['words']=len(md.split());m['lang']=m.get('lang','en');assert m['lang'] in L,f;posts.append(m)
 kw=[p['keyword'].lower() for p in posts];assert len(kw)==len(set(kw)),'Two posts target the same keyword'
 today=datetime.date.today().isoformat();posts=[p for p in posts if p['date']<=today];posts.sort(key=lambda p:(p['date'],p['slug']),reverse=True)
-nice=lambda d:datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
-card=lambda p:f'<a href="/blog/{p["slug"]}"><img src="{p["image"]}" alt="" loading="lazy"><div><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p><time datetime="{p["date"]}">{nice(p["date"])}</time></div></a>'
+MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+def nice(d,lang='en'):
+    x=datetime.date.fromisoformat(d);return f'{x.day} de {MES[x.month-1]} de {x.year}' if lang=='es' else x.strftime('%B %-d, %Y')
+card=lambda p:f'<a href="/blog/{p["slug"]}" lang="{p["lang"]}"><img src="{p["image"]}" alt="" loading="lazy"><div><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p><time datetime="{p["date"]}">{nice(p["date"],p["lang"])}</time></div></a>'
 for old in glob.glob('blog/*.html'):os.remove(old)
 for p in posts:
-    u=B+'blog/'+p['slug'];crumb=[('Home',B),('Blog',B+'blog'),(p['title'],u)]
-    x=[{"@type":"BlogPosting","@id":u+"#post","headline":p['title'],"description":p['description'],"image":B+p['image'].lstrip('/'),"datePublished":p['date'],"dateModified":p['updated'],"wordCount":p['words'],"keywords":p['keyword'],"author":{"@id":B+"about-us#dennis"},"publisher":{"@id":B+"#business"},"mainEntityOfPage":u,"isPartOf":{"@id":B+"#website"}},
-       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":l} for i,(n,l) in enumerate(crumb)]}]
+    l=p['lang'];t=L[l];u=B+'blog/'+p['slug'];crumb=[(t['home'],B if l=='en' else B+'es'),('Blog',B+'blog'),(p['title'],u)]
+    x=[{"@type":"BlogPosting","@id":u+"#post","headline":p['title'],"description":p['description'],"image":B+p['image'].lstrip('/'),"datePublished":p['date'],"dateModified":p['updated'],"wordCount":p['words'],"keywords":p['keyword'],"inLanguage":l,"author":{"@id":B+"about-us#dennis"},"publisher":{"@id":B+"#business"},"mainEntityOfPage":u,"isPartOf":{"@id":B+"#website"}},
+       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":k} for i,(n,k) in enumerate(crumb)]}]
     if p['faq']:x.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
-    others=[o for o in posts if o is not p][:3]
-    body=f'''<header class="b-hero"><div class="wrap"><div class="crumb"><a href="/">Home</a> / <a href="/blog">Blog</a></div><h1>{esc(p['title'])}</h1><p class="meta">By Dennis Guerrero, {nice(p['date'])}{f", updated {nice(p['updated'])}" if p['updated']!=p['date'] else ''}</p></div></header>
+    others=sorted([o for o in posts if o is not p],key=lambda o:o['lang']!=l)[:3]
+    body=f'''<header class="b-hero"><div class="wrap"><div class="crumb"><a href="{"/" if l=="en" else "/es"}">{t["home"]}</a> / <a href="/blog">Blog</a></div><h1>{esc(p['title'])}</h1><p class="meta">{t['by']} Dennis Guerrero, {nice(p['date'],l)}{f", {t['upd']} {nice(p['updated'],l)}" if p['updated']!=p['date'] else ''}</p></div></header>
 <div class="wrap post"><article><img src="{p['image']}" alt="{esc(p['alt'])}">
-<div class="short"><b>Short answer</b><p>{inline(p['answer'])}</p></div>
+<div class="short"><b>{t['short']}</b><p>{inline(p['answer'])}</p></div>
 {p['html']}
-<div class="by"><img src="/images/about-dennis.jpg" alt="Dennis Guerrero"><div><b>Dennis Guerrero</b><p>Founder of DenDigital in North Plainfield, New Jersey. He builds websites and runs SEO for contractors and other small businesses.</p></div></div></article>
-<aside><b>On this page</b>{''.join(f'<a class="t" href="#{i}">{esc(t)}</a>' for i,t in p['toc'])}<a class="btn-primary" href="/contact-us">Let's Connect</a></aside></div>
-{f'<section class="more"><div class="wrap"><h2 class="h">Keep reading</h2><div class="list">{"".join(map(card,others))}</div></div></section>' if others else ''}'''
-    page('blog/'+p['slug'],p.get('seo_title',p['title'])+' | DenDigital',p['description'],body,x,p['image'],'article')
+<div class="by"><img src="/images/about-dennis.jpg" alt="Dennis Guerrero"><div><b>Dennis Guerrero</b><p>{t['bio']}</p></div></div></article>
+<aside><b>{t['toc']}</b>{''.join(f'<a class="t" href="#{i}">{esc(h)}</a>' for i,h in p['toc'])}<a class="btn-primary" href="{t['ctal']}">{t['cta']}</a></aside></div>
+{f'<section class="more"><div class="wrap"><h2 class="h">{t["more"]}</h2><div class="list">{"".join(map(card,others))}</div></div></section>' if others else ''}'''
+    page('blog/'+p['slug'],p.get('seo_title',p['title'])+' | DenDigital',p['description'],body,x,p['image'],'article',lang=l)
 page('blog','Web Design & SEO Tips for NJ Small Businesses | DenDigital Blog','Plain answers about websites, SEO, AI search, and social media for contractors and small businesses in New Jersey.',
  f'<header class="b-hero"><div class="wrap"><h1>Straight answers for small business owners.</h1><p>Websites, SEO, AI search, and social media, explained for people who would rather be on the job.</p></div></header><div class="wrap"><div class="list">{"".join(map(card,posts))}</div></div>',
  [{"@type":"Blog","@id":B+"blog","url":B+"blog","name":"DenDigital blog","publisher":{"@id":B+"#business"},"blogPost":[{"@id":B+"blog/"+p['slug']+"#post"} for p in posts]}])
+# ---- Spanish page
+ESQ=[('¿Hablan español?','Sí. Dennis y Ricky hablan español. Puedes llamar, escribir y revisar tu proyecto en español.'),('¿Cuánto cuesta una página web?','Los proyectos empiezan desde unos $499. El precio final depende del diseño, las páginas, el SEO y las funciones que necesites. Te damos el precio antes de empezar.'),('¿Cuánto tiempo toma?','La mayoría de los proyectos toma de 2 a 4 semanas. Tener listas tus fotos y tus servicios ayuda mucho.'),('¿Mi página puede estar en inglés y en español?','Sí. Podemos hacerla en los dos idiomas, para que cada cliente la lea en el suyo.'),('¿Me ayudan a salir en Google?','Sí. Trabajamos en tu página y en tu perfil de negocio en Google. Nadie puede garantizar el primer lugar, pero sí podemos mejorar lo que Google toma en cuenta.')]
+faq=re.search(r'\.faq-section\{.*?(?=</style>)',open('web-design.html').read(),re.S)[0]
+eb=open('content/pages/es.html').read().replace('<!--FAQ-->','<style>'+faq+'</style><section class="faq-section"><div class="wrap"><h2 style="max-width:none">Preguntas comunes.</h2><div class="faq-list">'+''.join(f'<details class="faq-item"><summary>{q}</summary><p>{a}</p></details>' for q,a in ESQ)+'</div></div></section>')
+ALT=f'<link rel="alternate" hreflang="en" href="{B}"><link rel="alternate" hreflang="es" href="{B}es"><link rel="alternate" hreflang="x-default" href="{B}">'
+page('es','Diseño de Páginas Web en New Jersey en Español | DenDigital','Diseño de páginas web, SEO, redes sociales, fotos y video para negocios pequeños en New Jersey. Hablamos español. Proyectos desde unos $499.',eb,
+ [{"@type":"WebPage","@id":B+"es","url":B+"es","name":"Diseño de páginas web en New Jersey, en español","inLanguage":"es","isPartOf":{"@id":B+"#website"},"about":{"@id":B+"#business"}},{"@type":"Service","name":"Diseño de páginas web","serviceType":"Diseño de páginas web","url":B+"es","provider":{"@id":B+"#business"},"areaServed":{"@type":"State","name":"New Jersey"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":B+"es","availableLanguage":["es","en"]}},{"@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in ESQ]}],lang='es',alt=ALT,cta=False)
 page('404','Page not found | DenDigital','That page is not here.','<header class="b-hero"><div class="wrap"><h1>That page isn’t here.</h1><p>It may have moved. Try the <a href="/" style="color:var(--yellow)">home page</a> or the <a href="/blog" style="color:var(--yellow)">blog</a>.</p></div></header>',[],noindex=True)
-P=['','about-us','web-design','seo-services','social-media','content-creation','contact-us']
+P=['','es','about-us','web-design','seo-services','social-media','content-creation','contact-us']
 open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{B}{p}</loc></url>\n' for p in P)+(f'  <url><loc>{B}blog</loc><lastmod>{max(p["updated"] for p in posts)}</lastmod></url>\n' if posts else '')+''.join(f'  <url><loc>{B}blog/{p["slug"]}</loc><lastmod>{p["updated"]}</lastmod></url>\n' for p in posts)+'</urlset>\n')
 rfc=lambda d:format_datetime(datetime.datetime.fromisoformat(d+'T12:00:00+00:00'))
 open('feed.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>DenDigital blog</title><link>'+B+'blog</link><description>Websites, SEO and social media for New Jersey small businesses</description>\n'+''.join(f'<item><title>{esc(p["title"])}</title><link>{B}blog/{p["slug"]}</link><guid>{B}blog/{p["slug"]}</guid><pubDate>{rfc(p["date"])}</pubDate><description>{esc(p["description"])}</description></item>\n' for p in posts)+'</channel></rss>\n')
