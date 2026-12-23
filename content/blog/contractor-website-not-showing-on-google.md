@@ -4,8 +4,8 @@ description: Seven common reasons a contractor’s website doesn’t show up on 
 date: 2026-12-22
 keyword: contractor website not showing up on google
 answer: Usually it is one of three things. Google hasn’t indexed your pages, your site doesn’t clearly say what you do and where, or your Google Business Profile is incomplete. Check them in that order, because nothing else matters until Google can find the page.
-image: /images/shot-aj.jpg
-alt: The website built for A&J Professional Services, a roofing and gutter company
+image: /images/blog/contractor-website-not-showing-on-google.jpg
+alt: Illustration of a map with three business pins and one missing pin marked with a question mark
 ---
 You search for your trade and your town, and everyone shows up but you. It’s frustrating, but it’s usually fixable, and you can find the cause yourself in about 20 minutes.
 

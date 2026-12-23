@@ -5,8 +5,8 @@ description: AEO means getting your business mentioned when people ask AI tools 
 date: 2026-12-20
 keyword: what is aeo for local business
 answer: AEO stands for answer engine optimization. It means making your business easy for Google’s AI results and tools like ChatGPT to understand and mention. For most local businesses, it is good SEO plus clear answers to real customer questions, not a separate product.
-image: /images/process-coding.jpg
-alt: Website code on a computer screen
+image: /images/blog/what-is-aeo-local-business.jpg
+alt: Illustration of a question about a roofer and an answer that names your business
 ---
 More people now ask a question and read the answer without clicking through ten websites. AEO is about being part of that answer.
 

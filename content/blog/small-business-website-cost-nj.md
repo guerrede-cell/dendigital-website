@@ -5,8 +5,8 @@ description: Our small business websites start at about $499. See what makes the
 date: 2026-12-23
 keyword: small business website cost nj
 answer: At DenDigital, small business websites start at about $499. The final price depends on the design, how many pages you need, custom features, and how much SEO work is included. A simple site for one trade costs a lot less than an online store or a site with a page for every service.
-image: /images/process-editing.jpg
-alt: Laptop on a desk showing a website being edited
+image: /images/blog/small-business-website-cost-nj.jpg
+alt: Illustration of a receipt listing design, pages, features and SEO, starting at about $499
 ---
 Asking what a website costs is like asking what a bathroom remodel costs. It depends on the size, the finishes, and what’s behind the walls. But you deserve a starting number, so here’s ours, and here’s what moves it.
 

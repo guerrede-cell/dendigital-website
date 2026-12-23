@@ -4,8 +4,8 @@ description: Most small business websites take 2 to 4 weeks. Here is what happen
 date: 2026-12-21
 keyword: how long does it take to build a small business website
 answer: Most of our small business websites take 2 to 4 weeks from the first call to launch. Bigger sites, online stores, and slow feedback add time. Having your photos, services, and logo ready is the best way to stay near two weeks.
-image: /images/process-wireframe.jpg
-alt: Website layout sketched out as a wireframe
+image: /images/blog/how-long-to-build-small-business-website.jpg
+alt: Illustration of a calendar with two to four weeks marked
 ---
 The honest answer depends on two things: how much site you need, and how fast you can answer questions. Here’s how the time gets used.
 
