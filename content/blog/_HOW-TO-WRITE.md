@@ -4,7 +4,7 @@
 2. Create `content/blog/your-page-address.md`. Copy the block at the top of an existing post: title, description (165 characters or less), date, keyword, answer, image, alt.
 3. Rules
    - Answer the question first. Plain words, short paragraphs, 600 to 1,000 words.
-   - Use only true facts. No invented prices, clients, quotes, reviews or numbers. If a fact is needed from Dennis, ask for it in the pull request.
+   - Use only true facts. No invented prices, clients, quotes, reviews or numbers. If a fact is needed from Dennis, leave it out of the post and ask him in the daily report.
    - Check anything about how Google or another platform works against its own help pages, and link to them.
    - Use at least one real job, photo or result when there is one. Client results need to be ones already public on the site, or approved.
    - No copied town pages. See "Town posts" in `_PLAN.md`.
@@ -16,5 +16,5 @@
    - Cover picture: made for every post, always different. Write `content/covers/<post-address>.html` (the inside of a 1200x675 stage) and run `python3 tools/make_cover.py <post-address>`. The idea comes from the title: one clear picture that shows the point (a receipt for cost, a map with a missing pin for "can't find you"), plus 2 to 6 large words. Navy, gold, off-white, sand and small touches of red. Change the background, layout and object each time, and compare with the covers on /blog. Mark every text block with `data-in` so the script can warn when text runs off. Set `image: /images/blog/<post-address>.jpg` and describe the picture in `alt`. If a photo in the Drive folder "Dendigital blog covers" is a better match, use it inside the design. The build stops if two posts share a cover.
    - Link to one service page and one other post. End with `## Common questions` and `### ` questions. They become the FAQ and its schema.
 4. Run `python3 tools/build_blog.py`. It rebuilds the post, blog page, sitemap and feed. A future date stays hidden until the script runs on or after that day.
-5. Mark the row DONE, open a pull request, and let Dennis read it before it goes live.
+5. Mark the row DONE and open a pull request. Dennis has asked for daily posts to be merged automatically once every check passes. Hold the post for him if a check fails, a fact can't be confirmed, or anything outside the blog would change.
 6. If every remaining topic would repeat a post that is already here, do not write a new one. Improve the weakest existing post instead and set its `updated:` date.
