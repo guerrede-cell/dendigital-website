@@ -508,6 +508,8 @@
   .page-section{ scroll-margin-top:76px; }
   .page-divider{ border:0; height:0; margin:0; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["ProfessionalService", "LocalBusiness"], "@id": "https://www.dendigital.co/#business", "name": "DenDigital", "url": "https://www.dendigital.co/", "logo": "https://www.dendigital.co/images/logo-black-crop.png", "image": "https://www.dendigital.co/images/hero-dennis.jpg", "description": "Web design, SEO, social media management, and content creation for small businesses across New Jersey.", "telephone": "+1-908-507-2990", "email": "hello@dendigital.co", "foundingDate": "2021", "founder": {"@id": "https://www.dendigital.co/about-us#dennis"}, "address": {"@type": "PostalAddress", "addressLocality": "North Plainfield", "addressRegion": "NJ", "addressCountry": "US"}, "areaServed": [{"@type": "State", "name": "New Jersey"}, {"@type": "City", "name": "North Plainfield, NJ"}, {"@type": "City", "name": "Plainfield, NJ"}, {"@type": "City", "name": "Union, NJ"}, {"@type": "City", "name": "Middlesex, NJ"}, {"@type": "City", "name": "New Brunswick, NJ"}], "sameAs": ["https://www.instagram.com/dendigitalco", "https://maps.app.goo.gl/3QNNqUkqyDWtkxZH8"]}, {"@type": "Person", "@id": "https://www.dendigital.co/about-us#dennis", "name": "Dennis Guerrero", "jobTitle": "Founder", "worksFor": {"@id": "https://www.dendigital.co/#business"}, "image": "https://www.dendigital.co/images/about-dennis.jpg", "url": "https://www.dendigital.co/about-us"}, {"@type": "WebSite", "@id": "https://www.dendigital.co/#website", "url": "https://www.dendigital.co/", "name": "DenDigital", "publisher": {"@id": "https://www.dendigital.co/#business"}}, {"@type": "WebPage", "@id": "https://www.dendigital.co/web-design", "url": "https://www.dendigital.co/web-design", "name": "Web Design Services New Jersey | Custom Websites | DenDigital", "description": "Custom, mobile-optimized website design for small businesses in New Jersey. SEO-friendly builds on Webflow, WordPress, Shopify, or custom code.", "isPartOf": {"@id": "https://www.dendigital.co/#website"}, "about": {"@id": "https://www.dendigital.co/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dendigital.co/"}, {"@type": "ListItem", "position": 2, "name": "Web Design", "item": "https://www.dendigital.co/web-design"}]}, {"@type": "Service", "name": "Web design", "serviceType": "Web design", "description": "Custom, mobile-optimized website design for small businesses in New Jersey. SEO-friendly builds on Webflow, WordPress, Shopify, or custom code.", "url": "https://www.dendigital.co/web-design", "provider": {"@id": "https://www.dendigital.co/#business"}, "areaServed": {"@type": "State", "name": "New Jersey"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a website take?", "acceptedAnswer": {"@type": "Answer", "text": "Most projects take 2 to 4 weeks, depending on how many pages you need and how much is custom. Quick feedback and having your photos ready help the most."}}, {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the project. After I review your brief, I send 1 to 3 quotes to choose from. Costs are broken down by phase, so you can see what you are paying for."}}, {"@type": "Question", "name": "Which platform will my site be built on?", "acceptedAnswer": {"@type": "Answer", "text": "Whichever fits your business: Webflow, WordPress, Shopify, or custom code."}}, {"@type": "Question", "name": "Will my site work on phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every site is built to work on any screen size, and is set up with clean code and speed in mind so search engines can read it."}}, {"@type": "Question", "name": "What areas do you work in?", "acceptedAnswer": {"@type": "Answer", "text": "DenDigital is based in North Plainfield and works with small businesses across New Jersey, including Plainfield, Union, Middlesex, and New Brunswick."}}]}]}</script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 
@@ -526,6 +528,7 @@
           <a href="/content-creation">Content Creation</a>
         </div>
       </div>
+      <a class="nav-link" href="/blog">Blog</a>
       <a class="cta" href="/contact-us">Let's Talk</a>
     </div>
     <button class="burger" id="navBurger" aria-label="Toggle menu">
@@ -593,7 +596,7 @@
       <p class="sub hero-anim d3">Every brand has a story — I bring yours to life online with custom websites that reflect who you are. Built to be secure, responsive, and SEO-ready, it's more than design — it's a growth-focused experience.</p>
       <p class="sub hero-anim d3">Sites are built on whatever platform fits your business best — Webflow, WordPress, Shopify, or fully custom code — with clean, scalable builds and an editor that makes it easy to manage content.</p>
       <div class="hero-anim d4">
-        <a class="btn-primary" href="#">Let's Connect</a>
+        <a class="btn-primary" href="/contact-us">Let's Connect</a>
       </div>
     </div>
     <div class="wd-hero-photo hero-anim d5">
@@ -689,10 +692,49 @@
   </div>
 </section>
 
+<style>
+  .faq-section{ background:#EFEBE1; padding:90px 0; }
+  .faq-section h2{ font-size:34px; text-align:center; }
+  .faq-list{ max-width:760px; margin:44px auto 0; }
+  .faq-item{ border-bottom:1px solid rgba(11,30,51,0.15); padding:22px 0; }
+  .faq-item summary{ font-family:'Space Grotesk'; font-size:17px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"+"; font-family:'IBM Plex Mono'; color:var(--red); font-size:18px; }
+  .faq-item[open] summary::after{ content:"–"; }
+  .faq-item p{ font-size:15px; color:var(--steel); margin:14px 0 0; max-width:640px; }
+</style>
+<section class="faq-section">
+  <div class="wrap">
+    <h2 style="max-width:none;">Web design questions, answered.</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How long does a website take?</summary>
+        <p>Most projects take 2 to 4 weeks, depending on how many pages you need and how much is custom. Quick feedback and having your photos ready help the most.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does a website cost?</summary>
+        <p>It depends on the project. After I review your brief, I send 1 to 3 quotes to choose from. Costs are broken down by phase, so you can see what you are paying for.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which platform will my site be built on?</summary>
+        <p>Whichever fits your business: Webflow, WordPress, Shopify, or custom code.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will my site work on phones?</summary>
+        <p>Yes. Every site is built to work on any screen size, and is set up with clean code and speed in mind so search engines can read it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What areas do you work in?</summary>
+        <p>DenDigital is based in North Plainfield and works with small businesses across New Jersey, including Plainfield, Union, Middlesex, and New Brunswick.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="final-cta">
   <div class="wrap">
     <h2>Ready to elevate your online presence?</h2>
-    <a class="btn-primary" href="#">Let's Connect</a>
+    <a class="btn-primary" href="/contact-us">Let's Connect</a>
   </div>
 </section>
 
@@ -714,7 +756,7 @@
     <div class="cols">
       <div class="col">
         <div class="mono">Quick Links</div>
-        <a href="/">Home</a><a href="/about-us">About Us</a><a href="/contact-us">Contact Us</a>
+        <a href="/">Home</a><a href="/about-us">About Us</a><a href="/blog">Blog</a><a href="/contact-us">Contact Us</a>
       </div>
       <div class="col">
         <div class="mono">Services</div>
@@ -722,11 +764,11 @@
       </div>
       <div class="col">
         <div class="mono">Contact</div>
-        <a href="mailto:hello@dendigital.co">hello@dendigital.co</a><a href="tel:+19085072990">(908) 507-2990</a><span style="color:#D6DDE3; font-size:13.5px;">New Jersey</span>
+        <a href="mailto:hello@dendigital.co">hello@dendigital.co</a><a href="tel:+19085072990">(908) 507-2990</a><span style="color:#D6DDE3; font-size:13.5px;">North Plainfield, New Jersey</span>
       </div>
     </div>
   </div>
-  <div class="wrap bottom">© DenDigital — Redesign mockup for internal review.</div>
+  <div class="wrap bottom">© 2026 DenDigital. North Plainfield, New Jersey.</div>
 </footer>
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
