@@ -112,7 +112,7 @@ for p in posts:
 <div class="wrap post"><article><img src="{p['image']}" alt="{esc(p['alt'])}">
 <div class="short"><b>{t['short']}</b><p>{inline(p['answer'])}</p></div>
 {p['html']}
-<div class="by"><img src="/images/about-dennis.jpg" alt="Dennis Guerrero"><div><b>Dennis Guerrero</b><p>{t['bio']}</p></div></div></article>
+<div class="by"><img src="/images/author-dennis-guerrero.jpg" alt="Dennis Guerrero"><div><b>Dennis Guerrero</b><p>{t['bio']}</p></div></div></article>
 <aside><b>{t['toc']}</b>{''.join(f'<a class="t" href="#{i}">{esc(h)}</a>' for i,h in p['toc'])}<a class="btn-primary" href="{t['ctal']}">{t['cta']}</a></aside></div>
 {f'<section class="more"><div class="wrap"><h2 class="h">{t["more"]}</h2><div class="list">{"".join(map(card,others))}</div></div></section>' if others else ''}'''
     page('blog/'+p['slug'],p.get('seo_title',p['title'])+' | DenDigital',p['description'],body,x,p['image'],'article',lang=l)
