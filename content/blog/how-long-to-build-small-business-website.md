@@ -4,8 +4,8 @@ description: Most small business websites take 2 to 4 weeks. Here is what happen
 date: 2026-12-21
 keyword: how long does it take to build a small business website
 answer: Most of our small business websites take 2 to 4 weeks from the first call to launch. Bigger sites, online stores, and slow feedback add time. Having your photos, services, and logo ready is the best way to stay near two weeks.
-image: /images/process-wireframe.jpg
-alt: Website layout sketched out as a wireframe
+image: /images/blog/how-long-to-build-small-business-website.jpg
+alt: Illustration of a calendar with two to four weeks marked
 ---
 The honest answer depends on two things: how much site you need, and how fast you can answer questions. Here’s how the time gets used.
 
@@ -34,7 +34,7 @@ You go through every page and send your changes. We fix them, connect your domai
 ## What to have ready before you start
 
 1. A list of your services, with the ones you most want to sell at the top.
-2. The towns you work in.
+2. The towns you work in, most important first. “Plainfield, South Plainfield, and Edison” is far more useful than “Central Jersey.”
 3. Photos of your real work. Phone photos are fine to start.
 4. Your logo, in the best quality you have.
 5. The login for wherever you bought your domain name.
@@ -59,4 +59,4 @@ Yes. The new site is built separately, and your domain is switched over when you
 
 Keep the same page addresses where you can, and redirect the ones that change. Skipping redirects is a common reason a site drops after a redesign.
 
-See how we work on our [web design page](/web-design), or [tell us about your project](/contact-us).
+We build websites from North Plainfield for businesses across Middlesex, Somerset, and Union counties and the rest of New Jersey. See how we work on our [web design page](/web-design), or [tell us about your project](/contact-us).
