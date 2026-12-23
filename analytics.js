@@ -1,13 +1,13 @@
-/* Google Analytics: paste your Measurement ID between the quotes, e.g. "G-ABC123XYZ". Nothing loads while it is empty. */
-const GA_ID = "";
-if (GA_ID) {
+/* Google Tag Manager. Analytics (GA4) and any other tags are managed inside this container at tagmanager.google.com. */
+const GTM_ID = "GTM-MD9LWBCZ";
+window.dataLayer = window.dataLayer || [];
+if (GTM_ID && /(^|\.)dendigital\.co$/.test(location.hostname)) {   /* live site only, so previews don't count as visits */
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   const s = document.createElement('script');
-  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date()); gtag('config', GA_ID);
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-    if (a) gtag('event', a.href.startsWith('tel:') ? 'phone_click' : 'email_click');
-  });
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID; document.head.append(s);
 }
+/* Events to use as triggers in Tag Manager: phone_click, email_click */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+  if (a) dataLayer.push({ event: a.href.startsWith('tel:') ? 'phone_click' : 'email_click' });
+});
