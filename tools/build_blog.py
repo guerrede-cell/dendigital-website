@@ -96,6 +96,11 @@ for f in sorted(glob.glob('content/blog/[!_]*.md')):
     assert len(m['description'])<=165,f'{f}: description is {len(m["description"])} characters, keep it to 165'
     m['slug']=os.path.basename(f)[:-3];m['html'],m['toc'],m['faq']=render(md);m['updated']=m.get('updated',m['date']);m['words']=len(md.split());m['lang']=m.get('lang','en');assert m['lang'] in L,f;posts.append(m)
 kw=[p['keyword'].lower() for p in posts];assert len(kw)==len(set(kw)),'Two posts target the same keyword'
+import hashlib
+pics={}
+for q in posts:
+    f=q['image'].lstrip('/');assert os.path.isfile(f),f'{q["slug"]}: {f} is missing';h=hashlib.md5(open(f,'rb').read()).hexdigest()
+    assert h not in pics,f'{q["slug"]} and {pics[h]} use the same cover picture. Every post needs its own.';pics[h]=q['slug']
 today=datetime.date.today().isoformat();posts=[p for p in posts if p['date']<=today];posts.sort(key=lambda p:(p['date'],p['slug']),reverse=True)
 MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 def nice(d,lang='en'):
