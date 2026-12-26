@@ -11,7 +11,7 @@ Target area: Middlesex, Somerset and Union counties. Towns: Plainfield and North
 | DONE | what is aeo for local business | What is AEO, and does your local business need it? | new | /seo-services |
 | DONE | small business website cost nj | How much does a small business website cost in New Jersey? | 435, small business searches | /web-design |
 | DONE | how to show up on google in multiple towns | How to show up in Edison, Bridgewater and other towns when your shop is in one | 490, Middlesex County searches | /seo-services |
-| NEXT | contractor website design somerset county nj | Contractor websites in Somerset County: what local customers look for | 285, Somerset County searches | /web-design |
+| DONE | contractor website design somerset county nj | Contractor websites in Somerset County: what local customers look for | 285, Somerset County searches | /web-design |
 | NEXT | nj contractor registration number on website | Does a New Jersey contractor need a registration number on their website? (check the state's own pages) | new | /web-design |
 | NEXT | seo plainfield nj | SEO in Plainfield and North Plainfield: where a small business should start | 250, Plainfield searches | /seo-services |
 | NEXT | what should a contractor website include | What every contractor website needs | 106, contractor searches | /web-design |
