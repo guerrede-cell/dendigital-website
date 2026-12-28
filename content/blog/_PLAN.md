@@ -28,7 +28,7 @@ Target area: Middlesex, Somerset and Union counties. Towns: Plainfield and North
 | NEXT | restaurant food photography for doordash | Better DoorDash photos for your restaurant | new | /content-creation |
 | NEXT | law firm website design nj | What a small law firm's website needs | new | /web-design |
 | DONE | cuanto cuesta una pagina web en new jersey | ¿Cuánto cuesta una página web en New Jersey? (Spanish, lang: es. Adapt it for Spanish-speaking owners, do not translate the English post line by line) | 393, Spanish searches | /es |
-| NEXT | como aparecer en google negocio local | Cómo hacer que tu negocio aparezca en Google (Spanish) | new | /es |
+| DONE | como aparecer en google negocio local | Cómo hacer que tu negocio aparezca en Google (Spanish) | new | /es |
 | NEXT | perfil de negocio en google como crear | Cómo crear tu perfil de negocio en Google paso a paso (Spanish) | new | /es |
 | NEXT | pagina web para contratistas | Qué debe tener la página web de un contratista (Spanish) | new | /es |
 | NEXT | one page website vs multi page | One page or many? Choosing the right size for your website | new | /web-design |
