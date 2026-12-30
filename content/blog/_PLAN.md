@@ -14,7 +14,7 @@ Target area: Middlesex, Somerset and Union counties. Towns: Plainfield and North
 | DONE | contractor website design somerset county nj | Contractor websites in Somerset County: what local customers look for | 285, Somerset County searches | /web-design |
 | DONE | nj contractor registration number on website | Does a New Jersey contractor need a registration number on their website? (check the state's own pages) | new | /web-design |
 | DONE | seo plainfield nj | SEO in Plainfield and North Plainfield: where a small business should start | 250, Plainfield searches | /seo-services |
-| NEXT | what should a contractor website include | What every contractor website needs | 106, contractor searches | /web-design |
+| DONE | what should a contractor website include | What should a contractor website include? A page-by-page list | 106, contractor searches | /web-design |
 | NEXT | google business profile for contractors | Setting up a Google Business Profile for a contracting business | 35, close matches | /seo-services |
 | NEXT | how to choose a web design company | How to choose a web designer in Central New Jersey | seen often, homepage ranks on page 2 or lower | /web-design |
 | NEXT | website redesign checklist small business | Website redesign checklist | 35, close matches | /web-design |
